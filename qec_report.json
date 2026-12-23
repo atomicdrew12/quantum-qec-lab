@@ -1,0 +1,210 @@
+{
+  "project": "quantum-qec-lab",
+  "description": "3-qubit bit-flip quantum error correction simulator (Qiskit statevector)",
+  "environment": {
+    "python": "3.14.10",
+    "qiskit": "2.6.3",
+    "numpy": "2.5.5"
+  },
+  "code": {
+    "name": "3-qubit repetition (bit-flip) code",
+    "distance": 3,
+    "correctable_errors": 1,
+    "protects_against": "bit-flip (X) errors only"
+  },
+  "circuit_stats": {
+    "qubits": 5,
+    "data_qubits": 3,
+    "ancilla_qubits": 2,
+    "depth_encode_error_syndrome": 8,
+    "depth_with_coherent_recovery": 15,
+    "gate_counts_with_coherent_recovery": {
+      "cx": 6,
+      "x": 5,
+      "barrier": 4,
+      "ccx": 3,
+      "initialize": 1
+    }
+  },
+  "syndrome_table": {
+    "000": {
+      "syndrome_a0a1": "00",
+      "correction": "none",
+      "fidelity_0L_after_recovery": 1.0
+    },
+    "001": {
+      "syndrome_a0a1": "01",
+      "correction": "X q2",
+      "fidelity_0L_after_recovery": 1.0
+    },
+    "010": {
+      "syndrome_a0a1": "11",
+      "correction": "X q1",
+      "fidelity_0L_after_recovery": 1.0
+    },
+    "011": {
+      "syndrome_a0a1": "10",
+      "correction": "X q0",
+      "fidelity_0L_after_recovery": 0.0
+    },
+    "100": {
+      "syndrome_a0a1": "10",
+      "correction": "X q0",
+      "fidelity_0L_after_recovery": 1.0
+    },
+    "101": {
+      "syndrome_a0a1": "11",
+      "correction": "X q1",
+      "fidelity_0L_after_recovery": 0.0
+    },
+    "110": {
+      "syndrome_a0a1": "01",
+      "correction": "X q2",
+      "fidelity_0L_after_recovery": 0.0
+    },
+    "111": {
+      "syndrome_a0a1": "00",
+      "correction": "none",
+      "fidelity_0L_after_recovery": 0.0
+    }
+  },
+  "simulation": {
+    "seed": 42,
+    "shots_per_p": 4000
+  },
+  "sweep": [
+    {
+      "p": 0.0,
+      "physical_error_rate": 0.0,
+      "theoretical_logical_error_rate": 0.0,
+      "simulated_logical_error_rate": 0.0,
+      "binomial_sigma": 0.0,
+      "abs_difference": 0.0,
+      "error_reduction_factor": null
+    },
+    {
+      "p": 0.02,
+      "physical_error_rate": 0.02,
+      "theoretical_logical_error_rate": 0.001184,
+      "simulated_logical_error_rate": 0.00075,
+      "binomial_sigma": 0.000544,
+      "abs_difference": 0.000434,
+      "error_reduction_factor": 26.6667
+    },
+    {
+      "p": 0.05,
+      "physical_error_rate": 0.05,
+      "theoretical_logical_error_rate": 0.00725,
+      "simulated_logical_error_rate": 0.00775,
+      "binomial_sigma": 0.001341,
+      "abs_difference": 0.0005,
+      "error_reduction_factor": 6.4516
+    },
+    {
+      "p": 0.1,
+      "physical_error_rate": 0.1,
+      "theoretical_logical_error_rate": 0.028,
+      "simulated_logical_error_rate": 0.02675,
+      "binomial_sigma": 0.002608,
+      "abs_difference": 0.00125,
+      "error_reduction_factor": 3.7383
+    },
+    {
+      "p": 0.15,
+      "physical_error_rate": 0.15,
+      "theoretical_logical_error_rate": 0.06075,
+      "simulated_logical_error_rate": 0.06025,
+      "binomial_sigma": 0.003777,
+      "abs_difference": 0.0005,
+      "error_reduction_factor": 2.4896
+    },
+    {
+      "p": 0.2,
+      "physical_error_rate": 0.2,
+      "theoretical_logical_error_rate": 0.104,
+      "simulated_logical_error_rate": 0.098,
+      "binomial_sigma": 0.004827,
+      "abs_difference": 0.006,
+      "error_reduction_factor": 2.0408
+    },
+    {
+      "p": 0.25,
+      "physical_error_rate": 0.25,
+      "theoretical_logical_error_rate": 0.15625,
+      "simulated_logical_error_rate": 0.14725,
+      "binomial_sigma": 0.005741,
+      "abs_difference": 0.009,
+      "error_reduction_factor": 1.6978
+    },
+    {
+      "p": 0.3,
+      "physical_error_rate": 0.3,
+      "theoretical_logical_error_rate": 0.216,
+      "simulated_logical_error_rate": 0.21225,
+      "binomial_sigma": 0.006507,
+      "abs_difference": 0.00375,
+      "error_reduction_factor": 1.4134
+    },
+    {
+      "p": 0.35,
+      "physical_error_rate": 0.35,
+      "theoretical_logical_error_rate": 0.28175,
+      "simulated_logical_error_rate": 0.27525,
+      "binomial_sigma": 0.007113,
+      "abs_difference": 0.0065,
+      "error_reduction_factor": 1.2716
+    },
+    {
+      "p": 0.4,
+      "physical_error_rate": 0.4,
+      "theoretical_logical_error_rate": 0.352,
+      "simulated_logical_error_rate": 0.3625,
+      "binomial_sigma": 0.007551,
+      "abs_difference": 0.0105,
+      "error_reduction_factor": 1.1034
+    },
+    {
+      "p": 0.45,
+      "physical_error_rate": 0.45,
+      "theoretical_logical_error_rate": 0.42525,
+      "simulated_logical_error_rate": 0.429,
+      "binomial_sigma": 0.007817,
+      "abs_difference": 0.00375,
+      "error_reduction_factor": 1.049
+    },
+    {
+      "p": 0.5,
+      "physical_error_rate": 0.5,
+      "theoretical_logical_error_rate": 0.5,
+      "simulated_logical_error_rate": 0.51025,
+      "binomial_sigma": 0.007906,
+      "abs_difference": 0.01025,
+      "error_reduction_factor": 0.9799
+    }
+  ],
+  "checks": {
+    "encoded_beats_unencoded_for_all_0_lt_p_lt_0.5": true
+  },
+  "runtime_seconds": 0.053,
+  "assumptions": [
+    "Independent bit-flip (X) errors on data qubits only.",
+    "Noiseless syndrome extraction, ancillas, and recovery.",
+    "Phase-flip (Z) errors are not corrected by this code."
+  ],
+  "grc_pqc_takeaway": {
+    "summary": "Quantum error correction is how future quantum computers will become reliable enough to run Shor's algorithm at cryptographically relevant scale. Error correction lowers the logical error rate only when the physical error rate is below a threshold (here p < 0.5 for independent bit flips). Until large fault-tolerant machines exist, the practical defense is migrating cryptography to post-quantum standards now, because of harvest-now, decrypt-later collection.",
+    "nist_ir_8547": "NIST IR 8547 (Transition to Post-Quantum Cryptography Standards) plans to deprecate quantum-vulnerable public-key algorithms after 2030 and disallow them after 2035.",
+    "cnsa_2_0": "NSA CNSA 2.0 expects new National Security System acquisitions to support CNSA 2.0 algorithms starting January 1, 2027.",
+    "grc_actions": [
+      "Keep a cryptographic inventory (CBOM) of where RSA, ECC, and DH are used.",
+      "Track vendor PQC roadmaps and crypto-agility in the risk register.",
+      "Prioritize long-lived confidential data exposed to harvest-now, decrypt-later.",
+      "Treat quantum hardware progress, including error-correction milestones, as an input to migration timelines."
+    ],
+    "sources": [
+      "https://www.nist.gov/publications/transition-post-quantum-cryptography-standards",
+      "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography",
+      "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/"
+    ]
+  }
+}

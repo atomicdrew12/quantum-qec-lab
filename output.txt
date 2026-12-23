@@ -1,0 +1,158 @@
+========================================================================
+3-Qubit Bit-Flip Quantum Error Correction Code - Qiskit Statevector
+========================================================================
+
+Circuit for |+_L> with an X error on q1 and coherent recovery:
+
+     ┌─────────────────────────────┐ encode            error       syndrome                     »
+q_0: ┤ Initialize(0.70711,0.70711) ├───░──────■────■─────░────────────░───────■─────────────────»
+     └─────────────────────────────┘   ░    ┌─┴─┐  │     ░   ┌───┐    ░       │                 »
+q_1: ──────────────────────────────────░────┤ X ├──┼─────░───┤ X ├────░───────┼────■────■───────»
+                                       ░    └───┘┌─┴─┐   ░   └───┘    ░       │    │    │       »
+q_2: ──────────────────────────────────░─────────┤ X ├───░────────────░───────┼────┼────┼────■──»
+                                       ░         └───┘   ░            ░     ┌─┴─┐┌─┴─┐  │    │  »
+a_0: ──────────────────────────────────░─────────────────░────────────░─────┤ X ├┤ X ├──┼────┼──»
+                                       ░                 ░            ░     └───┘└───┘┌─┴─┐┌─┴─┐»
+a_1: ──────────────────────────────────░─────────────────░────────────░───────────────┤ X ├┤ X ├»
+                                       ░                 ░            ░               └───┘└───┘»
+«      recover      ┌───┐                         
+«q_0: ────░─────────┤ X ├─────────────────────────
+«         ░         └─┬─┘     ┌───┐               
+«q_1: ────░───────────┼───────┤ X ├───────────────
+«         ░           │       └─┬─┘     ┌───┐     
+«q_2: ────░───────────┼─────────┼───────┤ X ├─────
+«         ░           │         │  ┌───┐└─┬─┘┌───┐
+«a_0: ────░───────────■─────────■──┤ X ├──■──┤ X ├
+«         ░    ┌───┐  │  ┌───┐  │  └───┘  │  └───┘
+«a_1: ────░────┤ X ├──■──┤ X ├──■─────────■───────
+«         ░    └───┘     └───┘                    
+
+Syndrome -> recovery table (syndrome written 'a0 a1'; a Qiskit
+measurement printout would show the reverse order 'a1 a0'):
+  00 (index 0) -> no error
+  10 (index 1) -> flip q0
+  11 (index 3) -> flip q1
+  01 (index 2) -> flip q2
+
+Logical state |0_L>
+  error  #flips  syndrome  correction  fidelity  coherent  outcome
+  (error pattern 'q0 q1 q2', syndrome 'a0 a1')
+   000      0       00      none       1.0000    1.0000    recovered
+   001      1       01      X q2       1.0000    1.0000    recovered
+   010      1       11      X q1       1.0000    1.0000    recovered
+   011      2       10      X q0       0.0000    0.0000    logical flip
+   100      1       10      X q0       1.0000    1.0000    recovered
+   101      2       11      X q1       0.0000    0.0000    logical flip
+   110      2       01      X q2       0.0000    0.0000    logical flip
+   111      3       00      none       0.0000    0.0000    logical flip
+
+Logical state |1_L>
+  error  #flips  syndrome  correction  fidelity  coherent  outcome
+  (error pattern 'q0 q1 q2', syndrome 'a0 a1')
+   000      0       00      none       1.0000    1.0000    recovered
+   001      1       01      X q2       1.0000    1.0000    recovered
+   010      1       11      X q1       1.0000    1.0000    recovered
+   011      2       10      X q0       0.0000    0.0000    logical flip
+   100      1       10      X q0       1.0000    1.0000    recovered
+   101      2       11      X q1       0.0000    0.0000    logical flip
+   110      2       01      X q2       0.0000    0.0000    logical flip
+   111      3       00      none       0.0000    0.0000    logical flip
+
+Logical state |+_L>
+  error  #flips  syndrome  correction  fidelity  coherent  outcome
+  (error pattern 'q0 q1 q2', syndrome 'a0 a1')
+   000      0       00      none       1.0000    1.0000    recovered
+   001      1       01      X q2       1.0000    1.0000    recovered
+   010      1       11      X q1       1.0000    1.0000    recovered
+   011      2       10      X q0       1.0000    1.0000    logical flip (invisible: X|+_L> = |+_L>)
+   100      1       10      X q0       1.0000    1.0000    recovered
+   101      2       11      X q1       1.0000    1.0000    logical flip (invisible: X|+_L> = |+_L>)
+   110      2       01      X q2       1.0000    1.0000    logical flip (invisible: X|+_L> = |+_L>)
+   111      3       00      none       1.0000    1.0000    logical flip (invisible: X|+_L> = |+_L>)
+
+Result: 0 or 1 bit-flip errors are corrected (fidelity 1.0000), even
+for the superposition |+_L>: the syndrome reveals only the error, not
+the logical value, so it does not collapse the logical qubit.
+2 or 3 flips cause a logical bit flip (code distance d = 3, corrects
+t = 1 error). On |+_L> that logical flip is invisible, because
+X|+_L> = |+_L>, so its fidelity stays 1.0000. A logical flip of |+_L>
+would only show up in a basis that distinguishes phase, which this
+bit-flip code cannot protect anyway.
+
+==============================================================
+3-Qubit Bit-Flip Code - Noise Sweep
+seed=42, shots per p=4000
+==============================================================
+
+Qiskit-verified decoding table (error pattern q0q1q2):
+  000 -> syndrome 00 -> none   -> fidelity 1.0000
+  001 -> syndrome 01 -> X q2   -> fidelity 1.0000
+  010 -> syndrome 11 -> X q1   -> fidelity 1.0000
+  011 -> syndrome 10 -> X q0   -> fidelity 0.0000
+  100 -> syndrome 10 -> X q0   -> fidelity 1.0000
+  101 -> syndrome 11 -> X q1   -> fidelity 0.0000
+  110 -> syndrome 01 -> X q2   -> fidelity 0.0000
+  111 -> syndrome 00 -> none   -> fidelity 0.0000
+
+    p | physical | theory p_L |  sim p_L |  |diff| |  p / p_L
+--------------------------------------------------------------
+ 0.00 |   0.0000 |     0.0000 |   0.0000 |  0.0000 |        -
+ 0.02 |   0.0200 |     0.0012 |   0.0008 |  0.0004 |    26.67
+ 0.05 |   0.0500 |     0.0073 |   0.0077 |  0.0005 |     6.45
+ 0.10 |   0.1000 |     0.0280 |   0.0267 |  0.0013 |     3.74
+ 0.15 |   0.1500 |     0.0607 |   0.0602 |  0.0005 |     2.49
+ 0.20 |   0.2000 |     0.1040 |   0.0980 |  0.0060 |     2.04
+ 0.25 |   0.2500 |     0.1562 |   0.1472 |  0.0090 |     1.70
+ 0.30 |   0.3000 |     0.2160 |   0.2122 |  0.0037 |     1.41
+ 0.35 |   0.3500 |     0.2818 |   0.2752 |  0.0065 |     1.27
+ 0.40 |   0.4000 |     0.3520 |   0.3625 |  0.0105 |     1.10
+ 0.45 |   0.4500 |     0.4253 |   0.4290 |  0.0037 |     1.05
+ 0.50 |   0.5000 |     0.5000 |   0.5102 |  0.0103 |     0.98
+
+ASCII error-rate chart
+
+0.50 |                                                 .#
+     |                                               .#- 
+     |                                            ..#-   
+     |                                          .. #     
+     |                                       ... --      
+0.38 |                                     ..  --        
+     |                                  ...  -#          
+     |                                ..    -            
+     |                             ...    --             
+     |                           ..     -#               
+0.25 |                        ...     --                 
+     |                      ..      --                   
+     |                   ...      --*                    
+     |                 ..       --                       
+     |              ...       -#                         
+0.12 |            ..       ---                           
+     |         ...       -#                              
+     |       ..       ---                                
+     |    ...     ---#                                   
+     |  ..   ---#-                                       
+0.00 |###--#-                                            
+     +---------------------------------------------------
+      0.00                                      0.50
+
+  . unencoded physical error rate p
+  - theoretical encoded p_L = 3p^2 - 2p^3
+  * simulated encoded p_L   (# = overlap)
+  Break-even: curves meet at p = 0.50; below it the encoded
+  logical qubit has the lower error rate.
+
+Saved qec_error_curve.svg and qec_report.json
+Runtime: 0.05 s
+
+======================================================================
+quantum-qec-lab - Evaluation Harness
+======================================================================
+[PASS] 1. 0- and 1-error patterns recover |0_L> and |1_L>: 8/8 cases fidelity 1.0000
+[PASS] 2. |+_L> superposition preserved under 0 and 1 errors: 4/4 cases fidelity 1.0000 (syndrome does not collapse the logical qubit)
+[PASS] 3. 2- and 3-error patterns cause a logical bit flip (d = 3, t = 1): 8/8 cases fidelity 0.0000 to original, 1.0000 to logically flipped state
+[PASS] 4. Syndrome -> recovery table matches 00/10/11/01 mapping (a0 a1 order): 8/8 patterns match
+[PASS] 5. Simulated p_L matches 3p^2 - 2p^3 within statistical tolerance: 12/12 p values within tolerance; max deviation 1.57 sigma (seed 42)
+[PASS] 6. Threshold: encoded beats unencoded for 0 < p < 0.5; break-even at 0.5: 10/10 points below break-even have p_L < p; at p=0.50 simulated p_L=0.5102
+[PASS] 7. qec_report.json and qec_error_curve.svg exist and are valid: qec_report.json 6739 B, qec_error_curve.svg 5747 B
+----------------------------------------------------------------------
+Result: 7/7 checks passed (0.09 s)
